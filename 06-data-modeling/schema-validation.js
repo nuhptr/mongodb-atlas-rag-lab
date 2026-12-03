@@ -1,5 +1,6 @@
-// Create category collection
+// Create merchants collection with JSON Schema validation
 db.createCollection("merchants", {
+    validationLevel: "strict",
     validationAction: "error",
     validator: {
         $jsonSchema: {
@@ -45,38 +46,38 @@ db.createCollection("merchants", {
 db.merchants.insertOne({
     _id: "toko1",
     name: "Toko Satu",
-    balance: new NumberLong(1000000),
+    balance: Long(1000000),
     type: "PREMIUM",
     address: {
         street: "Jalan Raya Belum Jadi",
         city: "Jakarta",
         country: "Indonesia"
     }
-})
+});
 
-// Inser Invalid document: Name is blank
+// Insert invalid document: name is missing
 db.merchants.insertOne({
     _id: "toko2",
-    balance: new NumberLong(1000000),
+    balance: Long(1000000),
     type: "PREMIUM",
     address: {
         street: "Jalan Raya Belum Jadi",
         city: "Jakarta",
         country: "Indonesia"
     }
-})
+});
 
-// Inser Invalid document: Address City is blank
+// Insert invalid document: address.city is missing
 db.merchants.insertOne({
     _id: "toko2",
     name: "Toko Dua",
-    balance: new NumberLong(1000000),
+    balance: Long(1000000),
     type: "PREMIUM",
     address: {
         street: "Jalan Raya Belum Jadi",
         country: "Indonesia"
     }
-})
+});
 
 // Add validator to customers collection
 db.runCommand({

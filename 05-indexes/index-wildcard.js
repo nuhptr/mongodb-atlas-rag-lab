@@ -26,14 +26,14 @@ db.customers.insertMany([
         full_name: "Rudi",
         customFields: {
             motherName: "Tini",
-            passion: "Entepreneur"
+            passion: "Entrepreneur"
         }
     }
-])
+]);
 
 // Debug wildcard index
 db.customers.find({
-    "customFields.passion": "Enterpreneur"
+    "customFields.passion": "Entrepreneur"
 }).explain();
 db.customers.find({
     "customFields.ipk": 3.2

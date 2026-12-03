@@ -12,5 +12,6 @@ db.createUser(
     }
 )
 
-// Connect to mongodb with username & password
-// mongo --username mongo --password mongo --host localhost --port 27017
+// Connect to MongoDB with username & password (using mongosh)
+// mongosh --username mongo --password mongo --host localhost --port 27017 --authenticationDatabase admin
+

@@ -1,9 +1,9 @@
-//  insert some products  with tags
+// insert some products with tags
 db.products.insertMany([
     {
         _id: 6,
         name: "Logitech M235 Wireless Mouse",
-        price: new NumberLong(175000),
+        price: Long(175000),
         category: "laptop",
         tags: [
             "logitech", "mouse", "accessories"
@@ -12,7 +12,7 @@ db.products.insertMany([
     {
         _id: 7,
         name: "Havit Cooler Pad Gaming 5Fan Blue led F2082",
-        price: new NumberLong(200000),
+        price: Long(200000),
         category: "laptop",
         tags: [
             "cooler", "laptop", "accessories", "fan"
@@ -20,8 +20,8 @@ db.products.insertMany([
     },
     {
         _id: 8,
-        name: "Samsung LC24F390FHEXXD Curved Monitor ",
-        price: new NumberLong(1750000),
+        name: "Samsung LC24F390FHEXXD Curved Monitor",
+        price: Long(1750000),
         category: "computer",
         tags: [
             "samsung", "monitor", "computer"
@@ -36,7 +36,7 @@ db.products.find({
     }
 });
 
-// select * from products where tags in ("samsung",  "logitect")
+// select * from products where tags in ("samsung", "logitech")
 db.products.find({
     tags: {
         $elemMatch: {

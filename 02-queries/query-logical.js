@@ -34,8 +34,24 @@ db.products.find({
         },
         {
             category: {
-                $ne: 'food'
+                $ne: "food"
             }
         }
+    ]
+});
+
+// select * from products where category = 'food' or price > 20000000
+db.products.find({
+    $or: [
+        { category: "food" },
+        { price: { $gt: 20000000 } }
+    ]
+});
+
+// select * from products where not (category = 'food' or price > 20000000)
+db.products.find({
+    $nor: [
+        { category: "food" },
+        { price: { $gt: 20000000 } }
     ]
 });
