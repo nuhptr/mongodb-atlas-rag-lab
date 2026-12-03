@@ -1,0 +1,33 @@
+{
+  "name": "pzn-mongodb-fundamentals",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hands-on MongoDB Atlas and TypeScript (Bun) exercises organized into 11 progressive modules.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "bunx tsc --noEmit",
+    "db:verify": "bun run app/setup/verify-connection.ts",
+    "db:seed": "bun run app/setup/seed.ts",
+    "01:crud": "bun run app/01-crud/crud.ts",
+    "02:queries": "bun run app/02-queries/queries.ts",
+    "03:updates": "bun run app/03-updates/updates.ts",
+    "04:aggregation": "bun run app/04-aggregation/aggregation.ts",
+    "05:indexes": "bun run app/05-indexes/indexes.ts",
+    "06:data-modeling": "bun run app/06-data-modeling/data-modeling.ts",
+    "07:security": "bun run app/07-security/security.ts",
+    "08:search": "bun run app/08-search-and-vector/search-and-vector.ts",
+    "09:streams": "bun run app/09-time-series-and-streams/time-series-and-streams.ts",
+    "10:replication": "bun run app/10-sharding-and-replication/sharding-and-replication.ts",
+    "11:performance": "bun run app/11-performance-and-optimization/performance-and-optimization.ts"
+  },
+  "dependencies": {
+    "mongodb": "^6.15.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.0"
+  }
+}
