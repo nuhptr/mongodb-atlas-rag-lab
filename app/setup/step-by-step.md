@@ -85,4 +85,4 @@ Jika berhasil, kamu akan melihat:
 
 Buka **Atlas -> Clusters -> Browse Collections** untuk melihat database `test` berisi collection `customers`, `products`, dan `orders`.
 
-Lanjut ke **[Modul 01: CRUD](../01-crud/step-by-step.md)**!
+Lanjut ke **[CRUD](../crud/step-by-step.md)**!

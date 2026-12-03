@@ -4,16 +4,17 @@ Guidance for AI coding agents working in `pzn-mongodb-fundamentals`.
 
 ## Repository Overview
 
-- **Purpose**: Hands-on **MongoDB Atlas (Cloud)** and **TypeScript (`bun`)** exercises organized under `app/` into a database setup layer (`app/setup/`) and 11 numbered modules (`app/01-crud/` through `app/11-performance-and-optimization/`), each containing a runnable `.ts` exercise and an Atlas `step-by-step.md` guide.
-- **Target Runtime**: MongoDB Atlas (M0+ Cloud) and Bun + TypeScript (`mongodb` official Node.js driver).
-- **Shared Collections**: Core exercises build on `customers`, `products`, and `orders` in the target database (`MONGODB_DB_NAME`, default `test`).
+- **Purpose**: Hands-on **MongoDB Atlas (Cloud)**, **TypeScript (`bun`)**, and **LangChain RAG** exercises — with MongoDB fundamentals organized under `app/` (`setup/` + natural alphabetically named topic folders) and a standalone real-world RAG app in `langchain-rag/`.
+- **Target Runtime**: MongoDB Atlas (M0+ Cloud) and Bun + TypeScript (`mongodb`, `@langchain/*`).
+- **Shared Collections**: Core exercises build on `customers`, `products`, and `orders` in the target database (`MONGODB_DB_NAME`, default `test`), while `langchain-rag/` uses `rag_documents`.
 
 ## File & Naming Conventions
 
 - Keep repository documentation filenames strictly lowercase: `readme.md`, `agents.md`, and `step-by-step.md` (never uppercase).
-- Organize all database setup and curriculum modules under `app/`: `app/setup/` and `app/01-crud/` through `app/11-performance-and-optimization/`.
+- Use **natural lowercase kebab-case folder names without numeric or alphabetic prefixes** (e.g., `app/crud/`, `app/queries/`, `app/aggregation/`, `langchain-rag/` — never `01-crud/` or `a-crud/`).
+- Keep MongoDB fundamentals and database setup under `app/`, and standalone showcase applications (such as `langchain-rag/`) at the repository root.
 - Use **TypeScript (`.ts`) only** for all executable code (no legacy `.js` shell scripts); name files in lowercase `kebab-case`.
-- Whenever adding, removing, or renaming a module or script, update the Curriculum & Module Index table in `readme.md` and verify with `bun run typecheck`.
+- Whenever adding, removing, or renaming a folder or script, update `readme.md` and `package.json`, then verify with `bun run typecheck`.
 
 ## TypeScript & MongoDB Driver Standards
 

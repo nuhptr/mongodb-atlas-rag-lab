@@ -1,4 +1,4 @@
-import type { IDatabaseConfig } from "./database.interface";
+import type { IDatabaseConfig } from "./database.interface"
 
 /**
  * Loads and validates MongoDB connection settings from environment variables.
@@ -8,25 +8,25 @@ import type { IDatabaseConfig } from "./database.interface";
  * @returns Validated immutable database configuration.
  */
 export function loadDatabaseConfig(
-  env: Record<string, string | undefined> = process.env,
+    env: Record<string, string | undefined> = process.env,
 ): IDatabaseConfig {
-  const uri = env.MONGODB_URI?.trim();
-  const dbName = env.MONGODB_DB_NAME?.trim() || "test";
+    const uri = env.MONGODB_URI?.trim()
+    const dbName = env.MONGODB_DB_NAME?.trim() || "test"
 
-  if (!uri || uri.includes("<username>") || uri.includes("<password>")) {
-    throw new Error(
-      [
-        "MONGODB_URI is missing or still contains placeholder values.",
-        "1. Copy `.env.example` to `.env`",
-        "2. Paste your MongoDB Atlas `mongodb+srv://...` URI into `MONGODB_URI`",
-        "3. See `app/setup/step-by-step.md` for the full MongoDB Atlas setup tutorial.",
-      ].join("\n"),
-    );
-  }
+    if (!uri || uri.includes("<username>") || uri.includes("<password>")) {
+        throw new Error(
+            [
+                "MONGODB_URI is missing or still contains placeholder values.",
+                "1. Copy `.env.example` to `.env`",
+                "2. Paste your MongoDB Atlas `mongodb+srv://...` URI into `MONGODB_URI`",
+                "3. See `app/setup/step-by-step.md` for the full MongoDB Atlas setup tutorial.",
+            ].join("\n"),
+        )
+    }
 
-  return {
-    uri,
-    dbName,
-    appName: "pzn-mongodb-fundamentals",
-  };
+    return {
+        uri,
+        dbName,
+        appName: "pzn-mongodb-fundamentals",
+    }
 }
