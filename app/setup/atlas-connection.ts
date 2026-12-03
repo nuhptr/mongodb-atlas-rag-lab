@@ -20,7 +20,7 @@ export class AtlasDatabaseConnection implements IDatabaseConnection {
     constructor(config: IDatabaseConfig) {
         this.dbName = config.dbName
         this.client = new MongoClient(config.uri, {
-            appName: config.appName ?? "pzn-mongodb-fundamentals",
+            appName: config.appName ?? "mongodb-atlas-rag-lab",
             serverApi: {
                 version: ServerApiVersion.v1,
                 strict: false,
