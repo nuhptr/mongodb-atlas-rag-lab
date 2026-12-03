@@ -35,30 +35,30 @@ db.updateRole("find_and_insert", {
     ]
 });
 
-// Add use with role
+// Add user with role
 db.createUser({
     user: "eko",
-    pwd: "eko", 
+    pwd: "eko",
     roles: [ "find_and_insert" ]
 });
 
-// Connect to mongo server
-// mongo --username eko --password eko --authenticationDatabase test
+// Connect to MongoDB server using mongosh:
+// mongosh --username eko --password eko --authenticationDatabase test
 
-// Insert product [SUCCESS]
-db.products.insert({
-    "_id" : 10,
-    "name" : "iPad Pro 11 2020",
-    "price" : NumberLong(20000000),
-    "category" : "tablet",
-    "tags" : [
+// Insert product [SUCCESS] (uses modern insertOne instead of deprecated insert)
+db.products.insertOne({
+    _id: 10,
+    name: "iPad Pro 11 2020",
+    price: Long(20000000),
+    category: "tablet",
+    tags: [
         "apple",
         "ipad",
-        "tablet",
+        "tablet"
     ],
-    "lastModifiedDate" : new Date(),
-    "stock" : 10,
-    "ratings" : [
+    lastModifiedDate: new Date(),
+    stock: 10,
+    ratings: [
         100
     ]
 });

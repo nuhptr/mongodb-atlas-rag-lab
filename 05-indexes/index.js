@@ -19,7 +19,7 @@ db.products.find({}).sort({
     category:1
 }).explain();
 
-// Create index at price and tags in products collection
+// Create compound index on stock and tags in products collection
 db.products.createIndex({
     stock: 1,
     tags: 1

@@ -78,9 +78,10 @@ db.products.find({
     }
 });
 
-// select * fro customers where _id = "khannedy"
+// select * from customers where _id = "khannedy"
+// Note: $where executes JavaScript on the server and is discouraged for performance/security reasons; prefer $expr.
 db.customers.find({
-    $where: function(){
+    $where: function () {
         return this._id == "khannedy";
     }
 });

@@ -72,8 +72,8 @@ db.products.insertMany([
 db.products.replaceOne({
     _id: 9
 }, {
-    name: "Adidas Pulseboost HD Running Shoes Sepatu lari Pria",
-    price: new NumberLong(1100000),
+    name: "Adidas Pulseboost HD Running Shoes Sepatu Lari Pria",
+    price: Long(1100000),
     category: "shoes",
     tags: [
         "adidas", "shoes", "running"
