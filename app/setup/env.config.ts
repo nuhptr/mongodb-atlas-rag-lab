@@ -27,6 +27,6 @@ export function loadDatabaseConfig(
     return {
         uri,
         dbName,
-        appName: "pzn-mongodb-fundamentals",
+        appName: "mongodb-atlas-rag-lab",
     }
 }

@@ -40,7 +40,7 @@ Panduan awal ini membantu kamu membuat cluster **MongoDB Atlas Free Tier (M0)** 
 1. Buka **Database -> Clusters**, lalu klik **Connect** pada cluster-mu.
 2. Pilih **Drivers** (Node.js) -> salin connection string:
    ```text
-   mongodb+srv://pzn_learner:<db_password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority&appName=pzn-mongodb-fundamentals
+   mongodb+srv://pzn_learner:<db_password>@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority&appName=mongodb-atlas-rag-lab
    ```
 3. Ganti `<db_password>` dengan password user yang kamu buat di langkah 2.
 
@@ -61,7 +61,7 @@ cp .env.example .env
 Buka `.env` lalu isi `MONGODB_URI` dengan connection string Atlas milikmu:
 
 ```env
-MONGODB_URI=mongodb+srv://pzn_learner:PASSWORD_KAMU@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority&appName=pzn-mongodb-fundamentals
+MONGODB_URI=mongodb+srv://pzn_learner:PASSWORD_KAMU@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority&appName=mongodb-atlas-rag-lab
 MONGODB_DB_NAME=test
 ```
 

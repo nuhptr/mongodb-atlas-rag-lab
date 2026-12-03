@@ -1,4 +1,4 @@
-# pzn-mongodb-fundamentals
+# mongodb-atlas-rag-lab
 
 Hands-on **MongoDB Atlas (Cloud)**, **TypeScript (`bun`)**, and **LangChain RAG** exercises — with MongoDB fundamentals organized naturally inside `app/` and a standalone real-world **LangChain + MongoDB Atlas RAG** application in `langchain-rag/`.
 
@@ -9,7 +9,7 @@ Inspired by the **Programmer Zaman Now (PZN)** MongoDB curriculum and rebuilt fo
 ## Project Structure
 
 ```text
-pzn-mongodb-fundamentals/
+mongodb-atlas-rag-lab/
 ├── package.json            # Bun scripts (`db:verify`, `learn:*`, `rag:*`)
 ├── tsconfig.json           # Strict TypeScript config with `@setup/*` path alias
 ├── .env.example            # Template for `MONGODB_URI` & `GOOGLE_API_KEY`

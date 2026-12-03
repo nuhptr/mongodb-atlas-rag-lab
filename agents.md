@@ -1,6 +1,6 @@
 # agents.md
 
-Guidance for AI coding agents working in `pzn-mongodb-fundamentals`.
+Guidance for AI coding agents working in `mongodb-atlas-rag-lab`.
 
 ## Repository Overview
 
