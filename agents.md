@@ -4,28 +4,23 @@ Guidance for AI coding agents working in `pzn-mongodb-fundamentals`.
 
 ## Repository Overview
 
-- **Purpose**: Hands-on MongoDB shell (`mongosh`) exercises organized into 11 numbered modules (`01-crud/` through `11-performance-and-optimization/`) covering CRUD, querying, updates, aggregation, indexing & geospatial queries, data modeling & transactions, security, Atlas/Vector/Hybrid Search, Time Series & Change Streams, replication & sharding, and performance optimization.
-- **Target Runtime**: MongoDB Server 7.0+ / 8.0+ and `mongosh`.
-- **Shared Collections**: Core scripts build sequentially on `customers`, `products`, `orders`, `sessions`, and `merchants` in the `test` database.
+- **Purpose**: Hands-on **MongoDB Atlas (Cloud)** and **TypeScript (`bun`)** exercises organized under `app/` into a database setup layer (`app/setup/`) and 11 numbered modules (`app/01-crud/` through `app/11-performance-and-optimization/`), each containing a runnable `.ts` exercise and an Atlas `step-by-step.md` guide.
+- **Target Runtime**: MongoDB Atlas (M0+ Cloud) and Bun + TypeScript (`mongodb` official Node.js driver).
+- **Shared Collections**: Core exercises build on `customers`, `products`, and `orders` in the target database (`MONGODB_DB_NAME`, default `test`).
 
 ## File & Naming Conventions
 
-- Keep repository documentation filenames strictly lowercase: `readme.md` and `agents.md` (never `README.md` or `AGENTS.md`).
-- Organize script files inside numbered module directories (`01-crud/`, `02-queries/`, `03-updates/`, `04-aggregation/`, `05-indexes/`, `06-data-modeling/`, `07-security/`, `08-search-and-vector/`, `09-time-series-and-streams/`, `10-sharding-and-replication/`, `11-performance-and-optimization/`).
-- Name script files in lowercase `kebab-case` with a `.js` extension (e.g., `query-logical.js`, `index-advanced.js`).
-- Whenever adding, removing, or renaming a script, update the Curriculum & Script Index table in `readme.md`.
+- Keep repository documentation filenames strictly lowercase: `readme.md`, `agents.md`, and `step-by-step.md` (never uppercase).
+- Organize all database setup and curriculum modules under `app/`: `app/setup/` and `app/01-crud/` through `app/11-performance-and-optimization/`.
+- Use **TypeScript (`.ts`) only** for all executable code (no legacy `.js` shell scripts); name files in lowercase `kebab-case`.
+- Whenever adding, removing, or renaming a module or script, update the Curriculum & Module Index table in `readme.md` and verify with `bun run typecheck`.
 
-## Modern `mongosh` & MongoDB Standards
+## TypeScript & MongoDB Driver Standards
 
-Always write scripts using current MongoDB 7/8 and `mongosh` APIs:
-
-- **CLI**: Use `mongosh` (never the removed legacy `mongo` shell).
-- **BSON Constructors**: Use `Long(...)`, `Int32(...)`, `Decimal128.fromString(...)`, and `new ObjectId()` instead of legacy `new NumberLong(...)` or `new NumberInt(...)`.
-- **Counting**: Use `countDocuments()` or `estimatedDocumentCount()` instead of deprecated `cursor.count()`.
-- **Writes**: Use `insertOne()` / `insertMany()`, `updateOne()` / `updateMany()`, `replaceOne()`, and `deleteOne()` / `deleteMany()` instead of deprecated `insert()`, `update()`, or `remove()`.
-- **JavaScript Style**: Use `const` / `let` instead of `var`, keep statements terminated with semicolons, and include concise SQL-equivalent or explanatory comments above each query.
-- **Query Safety**: Prefer `$expr` over `$where`; if `$where` is shown for educational completeness, include a comment noting its performance and security caveats.
-- **Transactions**: Note Replica Set prerequisites and include modern `session.withTransaction(...)` alongside explicit `startTransaction` / `commitTransaction` / `abortTransaction` examples.
+- **SOLID & Clean Architecture**: Route all database connections through `app/setup/atlas-connection.ts` (`withDatabase` / `IDatabaseConnection`) rather than instantiating `MongoClient` inline.
+- **Strict Types & JSDoc**: Keep `strict: true` clean with zero `any`, type collections via `db.collection<T>(...)`, and document interfaces/functions with JSDoc (`/** ... */`).
+- **BSON Helpers**: Use `Long.fromNumber(...)`, `Int32`, `Decimal128.fromString(...)`, and `ObjectId` from `mongodb`.
+- **Atlas M0 Compatibility**: Keep exercises runnable on MongoDB Atlas Free Tier (M0) and handle optional/M10+-only features gracefully with clear user messages.
 
 ## Git & Release Workflow
 
